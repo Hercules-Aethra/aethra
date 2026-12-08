@@ -403,7 +403,7 @@ typedef int CMPFUNC(const void*, const void*);
 
 /* Instruction count for a CPU */
 #define INSTCOUNT(_regs) \
- (HOST(_regs)->prevcount + HOST(_regs)->instcount)
+ (HOST(_regs)->instcount)
 
 /*-------------------------------------------------------------------*/
 /*                  Obtain/Release mainlock                          */
