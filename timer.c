@@ -238,9 +238,16 @@ bool    txf_PPA;                        /* true == PPA assist needed */
                     }
 
                     /* Calculate instructions per second */
-                    mipsrate = regs->instcount;
-                    regs->instcount   =  0;
-                    regs->prevcount += mipsrate;
+                    {
+                        /* regs->instcount is monotonic and written only by
+                           the CPU thread: never reset it from here (that
+                           lost counts and made totals go backwards). */
+                        U64 now_count = regs->instcount;
+                        /* (a CPU reset may have cleared the counter) */
+                        mipsrate = now_count >= regs->prevcount
+                                 ? now_count - regs->prevcount : 0;
+                        regs->prevcount = now_count;
+                    }
                     mipsrate = diffrate(mipsrate, one_sec);
                     regs->mipsrate = mipsrate;
                     total_mips += mipsrate;
