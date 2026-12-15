@@ -3001,7 +3001,7 @@ FinishShutdown:
             || memcmp( curr_psw, prev_psw, sizeof( curr_psw )) != 0
             || prev_cpupct    != regs->cpupct
             || prev_cpustate  != regs->cpustate
-            || prev_instcount != sysblk.instcount
+            || prev_instcount != sysblk_instcount()
             || prev_mipsrate  != sysblk.mipsrate
             || prev_siosrate  != sysblk.siosrate
 #if defined( OPTION_SHARED_DEVICES )
@@ -3013,7 +3013,7 @@ FinishShutdown:
             memcpy( prev_psw, curr_psw, sizeof( prev_psw ));
             prev_cpupct    = regs->cpupct;
             prev_cpustate  = regs->cpustate;
-            prev_instcount = sysblk.instcount;
+            prev_instcount = sysblk_instcount();
             prev_mipsrate  = sysblk.mipsrate;
             prev_siosrate  = sysblk.siosrate;
 #if defined( OPTION_SHARED_DEVICES )
